@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="مكتبة طيف الإلكترونية — مكتبة عربية حديثة للكتب والقراءة.">
+  <title>مكتبة طيف</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" onclick="showHome();return false;">
+      <span class="brand-mark">ط</span>
+      <span><strong>مكتبة طيف</strong><small>اقرأ • اكتشف • شارك</small></span>
+    </a>
+    <nav>
+      <a href="#home" onclick="showHome()">الرئيسية</a>
+      <a href="#books" onclick="scrollToBooks()">الكتب</a>
+      <a href="#categories" onclick="scrollToBooks()">التصنيفات</a>
+      <button class="icon-btn" id="themeBtn" title="الوضع الليلي">☾</button>
+      <button class="admin-btn" onclick="openAdmin()">إدارة المكتبة</button>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">مرحباً بك في عالم طيف</span>
+        <h1>كتابك القادم<br><span>ينتظرك هنا.</span></h1>
+        <p>مكتبة إلكترونية عربية بتصميم هادئ وسريع، تساعدك على اكتشاف الكتب وقراءتها وتحميلها بسهولة.</p>
+        <div class="hero-actions">
+          <button class="primary" onclick="scrollToBooks()">استكشف الكتب ←</button>
+          <button class="secondary" onclick="openAdmin()">نشر كتاب جديد +</button>
+        </div>
+        <div class="stats">
+          <div><b id="statBooks">0</b><span>كتاب</span></div>
+          <div><b id="statCategories">0</b><span>تصنيف</span></div>
+          <div><b>24/7</b><span>متاحة دائماً</span></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="glow"></div>
+        <div class="book-stack">
+          <div class="book back"></div>
+          <div class="book middle"></div>
+          <div class="book front">
+            <span>طيف</span>
+            <small>مكتبة إلكترونية</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="toolbar" id="books">
+      <div>
+        <span class="section-kicker">مكتبة طيف</span>
+        <h2>اكتشف الكتب</h2>
+      </div>
+      <div class="tools">
+        <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="ابحث باسم الكتاب أو المؤلف..."></label>
+        <select id="categoryFilter"><option value="all">كل التصنيفات</option></select>
+        <select id="sortSelect">
+          <option value="new">الأحدث</option>
+          <option value="title">الاسم</option>
+          <option value="popular">الأكثر شعبية</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="category-row" id="categories"></section>
+    <section class="book-grid" id="bookGrid"></section>
+    <div class="empty" id="emptyState" hidden>
+      <div>⌕</div><h3>لم نجد كتاباً مطابقاً</h3><p>جرّب كلمة بحث أخرى أو غيّر التصنيف.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-brand"><span class="brand-mark">ط</span><b>مكتبة طيف</b></div>
+    <p>منصة عربية للقراءة والمعرفة.</p>
+    <small>© <span id="year"></span> مكتبة طيف — جميع الحقوق محفوظة</small>
+  </footer>
+
+  <div class="modal" id="bookModal" hidden>
+    <div class="modal-card book-modal">
+      <button class="close" onclick="closeModal('bookModal')">×</button>
+      <div id="bookDetails"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="adminModal" hidden>
+    <div class="modal-card admin-modal">
+      <button class="close" onclick="closeModal('adminModal')">×</button>
+      <div class="admin-head">
+        <span class="section-kicker">لوحة التحكم</span>
+        <h2>إدارة مكتبة طيف</h2>
+        <p>أضف الكتب، عدّلها، أو احذفها. البيانات تُحفظ على هذا الجهاز.</p>
+      </div>
+      <form id="bookForm">
+        <input type="hidden" id="editId">
+        <div class="form-grid">
+          <label>عنوان الكتاب<input id="title" required maxlength="120"></label>
+          <label>اسم المؤلف<input id="author" required maxlength="100"></label>
+          <label>التصنيف<select id="category"><option>روايات</option><option>تطوير الذات</option><option>تاريخ</option><option>علوم</option><option>تقنية</option><option>ثقافة</option><option>دين</option><option>أخرى</option></select></label>
+          <label>رابط صورة الغلاف<input id="cover" type="url" placeholder="https://..."></label>
+          <label class="wide">وصف الكتاب<textarea id="description" rows="4" required></textarea></label>
+          <label>رابط القراءة<input id="readUrl" type="url" placeholder="https://..."></label>
+          <label>رابط تحميل PDF<input id="downloadUrl" type="url" placeholder="https://..."></label>
+        </div>
+        <div class="form-actions">
+          <button class="primary" type="submit">حفظ الكتاب</button>
+          <button class="secondary" type="button" onclick="resetForm()">مسح</button>
+        </div>
+      </form>
+      <div class="admin-list">
+        <div class="list-title"><h3>الكتب المنشورة</h3><span id="adminCount"></span></div>
+        <div id="adminBooks"></div>
+      </div>
+      <div class="notice">تنبيه: هذه لوحة إدارة محلية مناسبة للنسخة الأولى. لا تضع ملفات كتب مدفوعة أو بيانات حساسة هنا قبل ربط الموقع بقاعدة بيانات وتسجيل دخول حقيقي.</div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
